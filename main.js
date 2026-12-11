@@ -42,7 +42,9 @@
     } else hero.style.height = '';
 
     // Wrapper reserviert den Scrollweg für den Glow
-    hwrap.style.height = sticky ? '' : Math.max(1.65 * vh, hero.offsetHeight + .12 * vh) + 'px';
+    // Handy/Tablet hochkant: kein Glow-Übergang, Inhalt folgt direkt auf den Hero
+    hwrap.style.height = sticky ? '' : hero.offsetHeight + 'px';
+    if (!sticky) { hz.style.display = 'none'; copy.style.opacity = ''; copy.style.transform = ''; chrome.forEach(c => (c.style.opacity = '')); vwrap.style.opacity = ''; }
     wrapH = hwrap.offsetHeight;
 
     // Leistungs-Szene: Höhe aus Breite des Streifens
@@ -78,7 +80,14 @@
   function heroIntro() {
     const nav = $$('.vnav li');
     fadeUp($('.logo'), 0, 8);
-    nav.forEach((li, i) => fadeUp(li, 70 + i * 70, 8));
+    // Menü-Pills: gestaffelt mit Blur einblenden
+    nav.forEach((li, i) => {
+      if (RM) return done(li);
+      li.animate(
+        [{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }],
+        { duration: 600, delay: 150 + i * 90, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'backwards' }
+      ).finished.then(() => done(li)).catch(() => done(li));
+    });
     fadeUp($('.copy .over'), 150, 10);
     const last = lines.map((ln, i) => glitch(ln, 260 + i * 130));
     fadeUp($('.lede'), 900, 14, 800);
@@ -91,21 +100,23 @@
   const fmt = (v, el) => {
     const dec = +(el.dataset.dec || 0);
     let s = v.toFixed(dec);
-    if (!dec) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    if (!dec) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return s + (el.dataset.suffix || '');
   };
+  // Number-Ticker: zählt weich (federartig) vom Start- zum Zielwert
+  const easeOutExpo = k => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
   function countUp(el) {
-    const to = +el.dataset.to;
-    if (RM || !to) { el.textContent = fmt(to, el); return; }
+    const to = +el.dataset.to, from = +(el.dataset.from || 0);
+    if (RM || to === from) { el.textContent = fmt(to, el); return; }
     const t0 = performance.now();
     const step = now => {
-      const k = clamp((now - t0) / 1600);
-      el.textContent = fmt(to * easeOutCubic(k), el);
+      const k = clamp((now - t0) / 2200);
+      el.textContent = fmt(Math.round(from + (to - from) * easeOutExpo(k)), el);
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
-  if (!RM) $$('.n[data-to]').forEach(el => (el.textContent = fmt(0, el)));
+  if (!RM) $$('.n[data-to]').forEach(el => (el.textContent = fmt(+(el.dataset.from || 0), el)));
 
   function once(targets, fn, margin = '0px 0px -15% 0px') {
     const io = new IntersectionObserver(entries => {
@@ -130,14 +141,11 @@
   once($$('.nums li'), li => {
     fadeUp(li, 0, 12, 700);
     const n = li.querySelector('.n');
-    glitch(n, 60);
     if (!RM) {
       li.animate([{ '--hl': 0 }, { '--hl': 1 }], { duration: 900, delay: 60, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
       if (n.dataset.to) setTimeout(() => countUp(n), 60);
     } else if (n.dataset.to) countUp(n);
   });
-  // Glitch-Startzustand für die Zahlen
-  $$('.nums .n').forEach(n => n.classList.add('ent'));
 
   // Inhaltssektionen
   once($$('.rv'), el => el.classList.add('in'), '0px 0px -10% 0px');
@@ -148,6 +156,10 @@
   function frame(now) {
     const y = scrollY;
 
+    if (!sticky) {
+      const hide = y > hero.offsetHeight;
+      if (hide !== heroHidden) { heroHidden = hide; if (hide) heroVid.pause(); else heroVid.play().catch(() => {}); }
+    } else {
     // --- Horizon glow ---
     const e = (wrapH - y) / vh - .47;
     const op = 1 - easeIOQ(clamp((-.12 - e) / .4));
@@ -195,6 +207,7 @@
       if (sticky) hero.style.visibility = hide ? 'hidden' : '';
       if (hide) heroVid.pause(); else heroVid.play().catch(() => {});
     }
+    }
 
     // --- Leistungs-Szene ---
     const r = clamp((y - trackTop) / (B * vh));
@@ -226,6 +239,85 @@
   if (RM) { $$('.ent').forEach(done); H.classList.add('anim-done'); }
   else heroIntro();
   requestAnimationFrame(frame);
+
+  /* ---------- Menü-Walze: einmal nacheinander drehen (auch für Handys ohne Hover) ---------- */
+  if (!RM) {
+    const pills = $$('.vnav a');
+    setTimeout(() => pills.forEach((a, i) => setTimeout(() => {
+      a.classList.add('roll-once');
+      a.addEventListener('animationend', () => a.classList.remove('roll-once'), { once: true });
+    }, i * 160)), 1600);
+  }
+
+  /* ---------- Fahrzeug-Feld: Markenvorschläge (nur Anfangsbuchstaben) ---------- */
+  const acIn = $('input[name="fahrzeug"]'), acList = $('#marken-liste');
+  if (acIn && acList) {
+    const BRANDS = ['Alfa Romeo','Audi','BMW','BYD','Citroën','Cupra','Dacia','DS','Fiat','Ford','Honda','Hyundai',
+      'Jaguar','Jeep','Kia','Land Rover','Lexus','Lynk & Co','Mazda','Mercedes-Benz','MG','Mini','Mitsubishi',
+      'Nissan','Opel','Peugeot','Polestar','Porsche','Renault','Seat','Škoda','Smart','SsangYong / KGM',
+      'Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Wohnmobil / Transporter'];
+    const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    let hits = [], act = -1;
+    const close = () => { acList.hidden = true; acIn.setAttribute('aria-expanded', 'false'); acIn.removeAttribute('aria-activedescendant'); act = -1; };
+    const mark = i => {
+      act = i;
+      [...acList.children].forEach((li, k) => li.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+      if (i >= 0) { acIn.setAttribute('aria-activedescendant', 'mk-' + i); acList.children[i].scrollIntoView({ block: 'nearest' }); }
+    };
+    const pick = i => { acIn.value = hits[i] + ' '; close(); acIn.focus(); };
+    const update = () => {
+      const q = norm(acIn.value.trimStart());
+      hits = q ? BRANDS.filter(b => norm(b).startsWith(q) && norm(b) !== q.trim()) : [];
+      if (!hits.length) return close();
+      acList.innerHTML = hits.map((b, i) =>
+        `<li id="mk-${i}" role="option" aria-selected="false"><b>${esc(b.slice(0, q.length))}</b>${esc(b.slice(q.length))}</li>`).join('');
+      acList.hidden = false; acIn.setAttribute('aria-expanded', 'true'); act = -1;
+    };
+    acIn.addEventListener('input', update);
+    acIn.addEventListener('keydown', e => {
+      if (acList.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark((act + 1) % hits.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark((act - 1 + hits.length) % hits.length); }
+      else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); pick(act); }
+      else if (e.key === 'Escape') close();
+    });
+    acList.addEventListener('mousedown', e => {
+      e.preventDefault();
+      const li = e.target.closest('li'); if (li) pick([...acList.children].indexOf(li));
+    });
+    acIn.addEventListener('blur', () => setTimeout(close, 120));
+  }
+
+  /* ---------- Nachricht-Hinweis passend zum Anliegen ---------- */
+  const anl = $('select[name="anliegen"]'), msg = $('textarea[name="nachricht"]');
+  if (anl && msg) {
+    const HINTS = {
+      'Unfallgutachten (unverschuldet)': 'Wann und wo ist der Unfall passiert? Was ist beschädigt? Ist das Fahrzeug noch fahrbereit und wo steht es?',
+      'Kaskogutachten': 'Was ist passiert (z. B. Hagel, Wildunfall, Vandalismus, Glasschaden)? Bei welcher Versicherung sind Sie kaskoversichert?',
+      'Fahrzeugbewertung': 'Wofür brauchen Sie die Bewertung (Kauf, Verkauf, Versicherung, Oldtimer)? Baujahr, Kilometerstand, Ausstattung?',
+      'Leasingrückgabe': 'Wann ist der Rückgabetermin? Bei welcher Leasinggesellschaft? Gibt es bekannte Schäden oder Gebrauchsspuren?',
+      'Beweissicherung': 'Worum geht es (z. B. Reparaturmangel, Streit mit Werkstatt oder Verkäufer)? Was soll dokumentiert werden?',
+      'Kostenvoranschlag': 'Welcher Schaden soll kalkuliert werden (z. B. Kratzer, Delle, Stoßstange)? Gern mit Foto per WhatsApp.',
+      'Sonstiges': 'Wie können wir Ihnen helfen? Beschreiben Sie kurz Ihr Anliegen.'
+    };
+    const setHint = () => { msg.placeholder = HINTS[anl.value] || HINTS['Sonstiges']; };
+    anl.addEventListener('change', setHint);
+    setHint();
+  }
+
+  /* ---------- WhatsApp-Knopf ---------- */
+  // Ausgeblendet, solange Hero-Buttons, Kontaktbereich oder Footer sichtbar sind –
+  // dort gibt es eigene Kontaktwege, und der Knopf würde Inhalte verdecken.
+  const fab = $('.fab');
+  if (fab && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const fio = new IntersectionObserver(entries => {
+      entries.forEach(en => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
+      fab.classList.toggle('fab--hide', seen.size > 0);
+    });
+    [$('.btns'), $('#kontakt'), $('.foot')].filter(Boolean).forEach(t => fio.observe(t));
+  }
 
   /* ---------- Kleinkram ---------- */
   $$('[data-year]').forEach(el => (el.textContent = new Date().getFullYear()));

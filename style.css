@@ -90,21 +90,13 @@ html.sticky .hero { position: fixed; top: 0; left: 0; right: 0; }
   display: block; margin-top: .45em; font-weight: 500; font-size: .5em; letter-spacing: .42em; color: var(--cobalt-l);
 }
 
-.vnav { position: absolute; left: calc(218 * var(--uc)); top: calc(140 * var(--uc)); }
-.vnav a {
-  display: block; padding: calc(6.1 * var(--uc)) 0;
-  font-family: var(--f-mono); font-size: max(calc(13 * var(--uc)), 11px); line-height: 1;
-  letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.85);
-  transition: color .2s;
-}
-.vnav a:hover { color: var(--cobalt-l); }
 
 .copy { position: absolute; left: calc(218 * var(--uc)); top: calc(294 * var(--uc)); width: calc(640 * var(--uc)); }
 .copy .over { font-size: max(calc(19.2 * var(--uc)), 12px); color: var(--cobalt-l); }
 .hl {
   margin-top: calc(7 * var(--uc));
   font-family: var(--f-display); font-weight: 400; text-transform: uppercase;
-  font-size: calc(114.3 * var(--uc)); line-height: .953; letter-spacing: -.004em; color: #fff;
+  font-size: calc(114.3 * var(--uc)); line-height: 1; letter-spacing: -.004em; color: #fff;
 }
 .ln { display: block; white-space: nowrap; }
 .lede {
@@ -302,10 +294,8 @@ html.js-anim .rv.in, html.anim-done .rv.in { opacity: 1; transform: none; }
 html.m-port .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
 html.m-port .hf { position: relative; top: 0; width: auto; height: auto; padding: 22px 22px 0; flex: 1; display: flex; flex-direction: column; }
 html.m-port .logo { position: static; }
-html.m-port .logo__mark { width: 30px; height: 30px; }
+html.m-port .logo__mark { width: auto; height: 48px; }
 html.m-port .logo__txt { font-size: 20px; }
-html.m-port .vnav { left: auto; right: 22px; top: 20px; text-align: right; }
-html.m-port .vnav a { font-size: 12px; padding: 4px 0; }
 html.m-port .copy { position: static; width: auto; margin: auto 0 0; padding: clamp(44px, 9vh, 96px) 0 clamp(40px, 8vh, 80px); }
 html.m-port .copy .over { font-size: 14px; }
 html.m-port .hl { margin-top: 12px; font-size: min(15vw, 120px); }
@@ -381,14 +371,14 @@ html.m-land .opill { bottom: calc(12 * var(--u)); }
 .legal p { margin-bottom: 1em; color: #333; }
 .placeholder { background: #fff4d6; padding: 0 4px; border-radius: 3px; }
 .foot--slim { padding: 28px 0; }
-.foot--slim .foot__grid { margin: 0; padding: 0; border: 0; grid-template-columns: 1fr auto; }
+.foot--slim .foot__grid { margin-top: 0; padding-top: 0; border: 0; grid-template-columns: 1fr auto; align-items: center; }
 
 /* ---- Logo in Fußzeile / Rechtsseiten ---- */
 .foot__logo { position: static; color: #fff; margin-bottom: clamp(28px, 4vw, 48px); }
 .foot__logo .logo__mark, .lhead .logo__mark { height: 64px; }
 .foot__logo .logo__txt, .lhead .logo__txt { font-size: 19px; }
 .lhead .wrap { height: 88px; }
-html.m-port .logo__mark { height: 60px; }
+html.m-port .foot__logo .logo__mark, html.m-port .lhead .logo__mark { width: auto; height: 56px; }
 html.m-port .logo__txt { font-size: 16px; }
 
 /* ---- WhatsApp-Button im Formular ---- */
@@ -405,4 +395,326 @@ html.m-port .logo__txt { font-size: 16px; }
 .mks { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 20px; font-size: 10px; letter-spacing: .06em; color: rgba(255,255,255,.5); }
 .mks img { height: 11px; width: auto; opacity: .85; }
 .foot--slim .mks { margin-top: 14px; }
-.foot:not(.foot--slim) { padding-bottom: 104px; }
+.foot:not(.foot--slim) { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+
+/* ---- Kontaktkarten ---- */
+.ccards { margin-top: 32px; display: grid; gap: 10px; }
+.cc {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px;
+  background: #f5f6f9; border: 1px solid transparent; border-radius: 12px;
+  text-decoration: none; color: var(--ink);
+  transition: border-color .25s, background .25s, transform .25s;
+}
+a.cc:hover { border-color: var(--cobalt); background: #fff; transform: translateY(-2px); }
+.cc__ic {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--wash); color: var(--cobalt);
+}
+.cc__ic svg { width: 20px; height: 20px; }
+.cc__tx { flex: 1; min-width: 0; }
+.cc__tx small {
+  display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted2);
+}
+.cc__tx b { display: block; margin-top: 2px; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.cc__go { flex: none; color: var(--cobalt); font-size: 18px; transition: transform .25s; }
+a.cc:hover .cc__go { transform: translateX(4px); }
+
+/* ---- Aurora-Text (Hero) ---- */
+.aurora {
+  display: inline-block; position: relative;
+  background: linear-gradient(135deg, #51aacc, #1f6fc0, #9fd0e6, #3f8fc9, #51aacc);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  text-shadow: none !important;
+  animation: aurora 8s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+
+/* ---- Interactive Hover Button (Hero) ---- */
+.ihb { overflow: hidden; isolation: isolate; }
+.pill.ihb { position: relative; }
+.pill--fill.ihb { --ihb-fill: #fff; --ihb-text: var(--cobalt); }
+.pill--line.ihb { --ihb-fill: var(--cobalt); --ihb-text: #fff; }
+.ihb__dot { display: none; }
+.ihb__t { position: relative; z-index: 1; }
+.ihb__h {
+  position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--ihb-text); opacity: 0; transform: translateX(45%);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s;
+}
+@media (hover: hover) {
+  .ihb { gap: 10px; }
+  .ihb__dot {
+    display: block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ihb-fill);
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .ihb__t { transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s; }
+  .pill--fill.ihb:hover { background: var(--cobalt); border-color: var(--cobalt); }
+  .pill--line.ihb:hover { background: transparent; border-color: var(--cobalt); }
+  .ihb:hover .ihb__dot { transform: scale(90); }
+  .ihb:hover .ihb__t { transform: translateX(3em); opacity: 0; }
+  .ihb:hover .ihb__h { transform: none; opacity: 1; }
+}
+
+/* ---- Hover-Effekt: weitere Buttons ---- */
+.ihb__t { display: inline-flex; align-items: center; gap: 10px; }
+.pill--wa.ihb { --ihb-fill: #fff; --ihb-text: #128c4a; }
+.opill.ihb { display: inline-flex; align-items: center; --ihb-fill: #fff; --ihb-text: var(--ink); }
+@media (hover: hover) {
+  .pill--wa.ihb:hover { background: #25d366; border-color: #25d366; }
+  .opill.ihb:hover { background: transparent; color: #fff; }
+}
+
+/* Platz für Umlaut-Punkte (KLÄREN) */
+.hl .ln + .ln { margin-top: .1em; }
+
+/* Rechtsseiten-Kopf auf kleinen Handys: Button passt neben das Logo */
+@media (max-width: 420px) { .lhead .logo__txt { display: none; } }
+
+/* =====================================================================
+   Feinschliff (Audit): Bedienbarkeit, Mobile-Layout, Zugänglichkeit
+   ===================================================================== */
+
+/* Tastatur-Fokus sichtbar */
+:focus-visible { outline: 2px solid var(--cobalt-l); outline-offset: 3px; border-radius: 4px; }
+.skip {
+  position: fixed; left: 12px; top: 12px; z-index: 100; padding: 10px 16px; border-radius: 999px;
+  background: #fff; color: var(--ink); font-weight: 600; text-decoration: none;
+  transform: translateY(-160%); transition: transform .2s;
+}
+.skip:focus { transform: none; }
+
+/* WhatsApp-Knopf: iPhone-Rand berücksichtigen, ausblenden wo er verdecken würde */
+.fab {
+  right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+  transition: opacity .3s, transform .3s;
+}
+.fab--hide { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
+
+/* Größere Tippflächen */
+.links a { display: inline-block; padding: 10px 0; }
+.form__check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--cobalt); }
+.form label { font-size: 12px; }
+.foot__links a { display: inline-block; padding: 8px 0; }
+
+/* Hero hochkant: Text mittig statt am unteren Rand, Tablet nicht überdimensioniert */
+html.m-port .copy { margin: auto 0; padding: 40px 0 48px; }
+html.m-port .hl { font-size: min(15vw, 92px); }
+@media (min-width: 600px) {
+  html.m-port .hf { padding: 32px 40px 0; }
+  html.m-port .logo__mark { height: 60px; }
+  html.m-port .logo__txt { font-size: 19px; }
+  html.m-port .copy .over { font-size: 15px; }
+  html.m-port .lede { font-size: 17px; max-width: 520px; }
+  html.m-port .pill { height: 46px; padding: 0 24px; font-size: 12px; }
+  html.m-port .stats, html.m-land .stats { padding: 80px 40px 96px; }
+}
+
+/* Ablauf/FAQ/Kontakt: einheitliche Seitenränder auf Tablet */
+@media (min-width: 600px) and (max-width: 960px) {
+  .wrap { padding: 0 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab, .skip { transition: none; }
+}
+
+/* Hero hochkant: Platz unter dem Menü reservieren, Dachzeile auf kleinen Handys einzeilig */
+@media (max-width: 360px) { html.m-port .copy .over { font-size: 12px; letter-spacing: .02em; } }
+
+/* ---- Aurora-Effekt für die Links unter „Über uns“ ---- */
+.links a.aurora-link {
+  color: var(--cobalt); font-weight: 600;
+  background: linear-gradient(135deg, #1f6fc0, #51aacc, #1b3d63, #3f8fc9, #1f6fc0);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration-color: rgba(31,111,192,.45);
+  animation: aurora 8s ease-in-out infinite alternate;
+  transition: text-decoration-color .2s;
+}
+.links a.aurora-link:hover { text-decoration-color: var(--cobalt); }
+@media (prefers-reduced-motion: reduce) { .links a.aurora-link { animation: none; } }
+
+/* Rechtsseiten-Footer auf dem Handy: untereinander statt gequetscht */
+@media (max-width: 600px) {
+  .foot--slim { padding: 28px 0 calc(24px + env(safe-area-inset-bottom)); }
+  .foot--slim .foot__grid { grid-template-columns: 1fr; gap: 6px; }
+  .foot--slim .foot__links { gap: 24px; }
+  .foot--slim .mks { margin-top: 18px; }
+}
+
+/* Lücke zwischen „UNFALL?“ und „WIR KLÄREN“ */
+.hl .ln:nth-child(2) { margin-top: .22em; }
+
+/* =====================================================================
+   Menü: mittige Pills mit farbigen Symbolen
+   ===================================================================== */
+.vnav-wrap {
+  position: absolute; z-index: 3; left: 50vw; transform: translateX(-50%);
+  top: calc(24 * var(--uc) + max(calc(42 * var(--uc)), 30px) - 19px);
+}
+.vnav { display: flex; align-items: center; gap: 8px; }
+.vnav a {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 5px;
+  border-radius: 999px; background: #fff; color: #111;
+  font-family: var(--f-body); font-weight: 500; font-size: 14px; letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.18);
+  transition: transform .25s cubic-bezier(.215,.61,.355,1), box-shadow .25s;
+}
+.vnav a:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.08), 0 10px 26px rgba(0,0,0,.25); }
+.vnav__ic {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ic-bg); color: var(--ic-fg); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.vnav__ic svg { width: 15px; height: 15px; }
+
+/* Hochformat (Handy/Tablet): Logo mittig, Menü darunter mittig */
+html.m-port .logo { align-self: center; }
+html.m-port .vnav-wrap { position: static; transform: none; margin-top: 18px; }
+html.m-port .vnav { justify-content: center; flex-wrap: wrap; gap: 6px; }
+html.m-port .vnav a { height: 36px; font-size: 13px; padding: 0 13px 0 4px; gap: 7px; }
+html.m-port .vnav__ic { width: 28px; height: 28px; }
+@media (max-width: 420px) {
+  html.m-port .vnav { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; }
+}
+/* Querformat-Handy: kompakter */
+html.m-land .vnav a { height: 32px; font-size: 12px; padding: 0 12px 0 3px; }
+html.m-land .vnav__ic { width: 26px; height: 26px; }
+
+/* =====================================================================
+   Ansprechpartner-Karte (Saleh Omayrat)
+   ===================================================================== */
+.pcard {
+  position: relative; overflow: hidden; margin-top: 32px;
+  display: flex; align-items: center; gap: 18px; padding: 14px;
+  background: #fff; border: 1px solid #eef0f4; border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 12px 32px rgba(17,24,39,.08);
+}
+.pcard__ph { flex: none; width: 112px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--wash); }
+.pcard__ph img { width: 100%; height: 100%; object-fit: cover; }
+.pcard__body { min-width: 0; }
+.pcard__name { font-size: 23px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: #111; }
+.pcard__role { margin-top: 2px; font-size: 13.5px; color: var(--muted2); }
+.pcard__info { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; }
+.pcard__info a, .pcard__info span {
+  display: inline-flex; align-items: center; gap: 7px; padding: 3px 0;
+  color: var(--ink); text-decoration: none; overflow-wrap: anywhere;
+}
+.pcard__info a:hover { color: var(--cobalt); }
+.pcard__info svg { flex: none; width: 15px; height: 15px; color: var(--cobalt); }
+
+/* Glanzstreifen, der regelmäßig über die Karte läuft */
+.pcard::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+/* Einblenden, sobald die Karte sichtbar wird */
+@media (prefers-reduced-motion: no-preference) {
+  html.js-anim .pcard .pcard__ph img { filter: grayscale(1) blur(6px); opacity: .35; transform: scale(1.06); }
+  html.js-anim .pcard .pcard__body > * { opacity: 0; filter: blur(4px); transform: translateY(6px); }
+  .pcard.in .pcard__ph img { animation: pcPhoto 1s cubic-bezier(.215,.61,.355,1) .15s forwards; }
+  .pcard.in .pcard__body > * { animation: pcText .7s cubic-bezier(.215,.61,.355,1) forwards; }
+  .pcard.in .pcard__name { animation-delay: .35s; }
+  .pcard.in .pcard__role { animation-delay: .45s; }
+  .pcard.in .pcard__info { animation-delay: .55s; }
+  .pcard.in::after { animation: pcSheen 7s ease-in-out 1.2s infinite; }
+}
+@keyframes pcPhoto { to { filter: none; opacity: 1; transform: none; } }
+@keyframes pcText  { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes pcSheen { 0% { transform: translateX(-120%); } 18%, 100% { transform: translateX(120%); } }
+
+@media (max-width: 420px) {
+  .pcard { gap: 14px; padding: 12px; }
+  .pcard__ph { width: 92px; }
+  .pcard__name { font-size: 20px; }
+  .pcard__info { flex-direction: column; gap: 0; font-size: 13px; }
+}
+
+/* ---- Menü-Pills: Text dreht sich wie auf einer Walze ---- */
+.vnav__t { display: inline-block; height: 1.25em; line-height: 1.25em; perspective: 240px; }
+.vnav__roll {
+  position: relative; display: inline-block; height: 100%;
+  transform-style: preserve-3d; transform-origin: 50% 50% -.625em;
+  transition: transform .55s cubic-bezier(.215,.61,.355,1);
+}
+.vnav__f, .vnav__b { display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.vnav__b {
+  position: absolute; left: 0; top: 0; color: var(--cobalt);
+  transform-origin: 50% 50% -.625em; transform: rotateX(-90deg);
+}
+.vnav a:hover .vnav__roll, .vnav a:focus-visible .vnav__roll { transform: rotateX(90deg); }
+.vnav a.roll-once .vnav__roll { animation: vnavRoll 1.1s cubic-bezier(.215,.61,.355,1); }
+@keyframes vnavRoll { 0% { transform: none; } 45%, 55% { transform: rotateX(90deg); } 100% { transform: rotateX(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .vnav a.roll-once .vnav__roll { animation: none; }
+}
+
+/* =====================================================================
+   Menü v2: rechteckige Buttons, die sich als Würfel drehen (ohne Symbole)
+   ===================================================================== */
+.vnav { gap: 10px; }
+.vnav a, .vnav a:hover {
+  display: block; height: auto; padding: 0; gap: 0; background: none; box-shadow: none;
+  border-radius: 0; transform: none; perspective: 500px;
+}
+.vnav__t { display: block; height: 40px; line-height: normal; perspective: none; }
+.vnav__roll { display: block; height: 40px; transform-origin: 50% 50% -20px; }
+.vnav__f, .vnav__b {
+  display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px;
+  border-radius: 3px; white-space: nowrap;
+  font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+}
+.vnav__f {
+  background: rgba(12,27,46,.72); color: #fff;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.vnav__b {
+  position: absolute; inset: 0; color: #fff; background: var(--cobalt);
+  border: 1px solid var(--cobalt-l);
+  transform-origin: 50% 50% -20px; transform: rotateX(-90deg);
+}
+
+/* Hochformat: gleich breite Buttons */
+html.m-port .vnav { gap: 8px; }
+html.m-port .vnav__t, html.m-port .vnav__roll, html.m-port .vnav__f, html.m-port .vnav__b { height: 38px; }
+html.m-port .vnav__roll, html.m-port .vnav__b { transform-origin: 50% 50% -19px; }
+html.m-port .vnav__f, html.m-port .vnav__b { padding: 0 16px; font-size: 11px; }
+@media (max-width: 420px) {
+  html.m-port .vnav { grid-template-columns: repeat(2, minmax(0, 150px)); }
+  html.m-port .vnav a { width: 100%; }
+}
+html.m-land .vnav__t, html.m-land .vnav__roll, html.m-land .vnav__f, html.m-land .vnav__b { height: 32px; }
+html.m-land .vnav__roll, html.m-land .vnav__b { transform-origin: 50% 50% -16px; }
+html.m-land .vnav__f, html.m-land .vnav__b { padding: 0 14px; font-size: 11px; }
+html.m-port .vnav a, html.m-land .vnav a { height: auto; padding: 0; gap: 0; }
+
+/* Desktop-Hero: Text höher (Menü steht jetzt oben mittig, nicht mehr links) */
+.copy { top: calc(196 * var(--uc)); }
+
+/* Links im Über-uns-Text klickbar (lagen unter dem Sticky-.pin) */
+.col { z-index: 2; pointer-events: none; }
+.col a, .col button, .col input { pointer-events: auto; }
+
+/* ---- Fahrzeug-Feld: Markenvorschläge, nur Treffer am Wortanfang ---- */
+.form label.ac { position: relative; }
+.ac__list {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 20; margin: 4px 0 0; padding: 6px 0; list-style: none;
+  background: #fff; border: 1px solid #dfe3ea; border-radius: 4px; box-shadow: 0 12px 28px rgba(12,27,46,.14);
+  max-height: 240px; overflow-y: auto;
+  font-family: var(--f-body); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink, #0c1b2e);
+}
+.ac__list[hidden] { display: none; }
+.ac__list li { padding: 10px 14px; cursor: pointer; }
+.ac__list li b { font-weight: 600; color: var(--cobalt); }
+.ac__list li[aria-selected="true"], .ac__list li:hover { background: #eef4fb; }
