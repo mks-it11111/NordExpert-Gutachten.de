@@ -252,10 +252,7 @@
   /* ---------- Fahrzeug-Feld: Markenvorschläge (nur Anfangsbuchstaben) ---------- */
   const acIn = $('input[name="fahrzeug"]'), acList = $('#marken-liste');
   if (acIn && acList) {
-    const BRANDS = ['Alfa Romeo','Audi','BMW','BYD','Citroën','Cupra','Dacia','DS','Fiat','Ford','Honda','Hyundai',
-      'Jaguar','Jeep','Kia','Land Rover','Lexus','Lynk & Co','Mazda','Mercedes-Benz','MG','Mini','Mitsubishi',
-      'Nissan','Opel','Peugeot','Polestar','Porsche','Renault','Seat','Škoda','Smart','SsangYong / KGM',
-      'Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Wohnmobil / Transporter'];
+    const BRANDS = ['Abarth','Alfa Romeo','Alpine','Aston Martin','Audi','Bentley','BMW','Bugatti','BYD','Cadillac','Chevrolet','Chrysler','Citroën','Cupra','Dacia','Daihatsu','Dodge','DS','Ferrari','Fiat','Ford','Genesis','Honda','Hyundai','Infiniti','Ineos','Iveco','Jaguar','Jeep','Kia','Koenigsegg','Lamborghini','Lancia','Land Rover','Leapmotor','Lexus','Lotus','Lynk & Co','Maserati','Maybach','Mazda','McLaren','Mercedes-AMG','Mercedes-Benz','MG','Mini','Mitsubishi','Nissan','NIO','Opel','Pagani','Peugeot','Polestar','Porsche','Ram','Renault','Rolls-Royce','Saab','Seat','Škoda','Smart','SsangYong / KGM','Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Xpeng','Oldtimer','Motorrad','Wohnmobil / Transporter'];
     const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     let hits = [], act = -1;
