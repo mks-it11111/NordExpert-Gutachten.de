@@ -303,6 +303,35 @@
     setHint();
   }
 
+  /* ---------- Bewertungs-Stapel: alle 2,2 s rückt die nächste Karte nach (Klick/Tipp = sofort) ---------- */
+  const rstack = $('.rstack');
+  if (rstack) {
+    const cards = [...rstack.querySelectorAll('.rs')];
+    let busy = false, timer = null, hover = false, visible = false;
+    const next = () => {
+      if (busy) return; busy = true;
+      const front = cards.find(c => c.dataset.pos === '0');
+      front.classList.add('is-out');
+      cards.forEach(c => { if (c !== front) c.dataset.pos = String(+c.dataset.pos - 1); });
+      setTimeout(() => {
+        front.style.transition = 'none'; front.classList.remove('is-out'); front.dataset.pos = String(cards.length - 1);
+        front.style.opacity = '0'; void front.offsetWidth;
+        front.style.transition = ''; front.style.opacity = '';
+        cards.forEach(c => c.toggleAttribute('aria-hidden', c.dataset.pos !== '0'));
+        busy = false;
+      }, 420);
+    };
+    const loop = () => { clearInterval(timer); timer = null; if (!RM && visible && !hover) timer = setInterval(next, 2200); };
+    rstack.addEventListener('click', next);
+    rstack.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; loop(); } });
+    rstack.addEventListener('pointerleave', () => { hover = false; loop(); });
+    let sx = null;
+    rstack.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    rstack.addEventListener('touchend', e => { if (sx !== null && Math.abs(e.changedTouches[0].clientX - sx) > 40) next(); sx = null; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; loop(); }).observe(rstack);
+    else { visible = true; loop(); }
+  }
+
   /* ---------- WhatsApp-Knopf ---------- */
   // Ausgeblendet, solange Hero-Buttons, Kontaktbereich oder Footer sichtbar sind –
   // dort gibt es eigene Kontaktwege, und der Knopf würde Inhalte verdecken.
