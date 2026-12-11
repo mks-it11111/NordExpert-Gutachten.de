@@ -325,14 +325,14 @@
     ev.preventDefault();
     const d = new FormData(form);
     const v = k => (d.get(k) || '').toString().trim();
+    const anliegen = v('anliegen') === 'Sonstiges' ? 'eine Frage' : `folgendes Anliegen: *${v('anliegen')}*`;
     const text =
-      `*Gutachten über NordExpert*\n\n` +
-      `*Anliegen:* ${v('anliegen')}\n` +
-      `*Name:* ${v('name')}\n` +
-      `*Telefon:* ${v('telefon')}\n` +
-      (v('email') ? `*E-Mail:* ${v('email')}\n` : '') +
-      (v('fahrzeug') ? `*Fahrzeug:* ${v('fahrzeug')}\n` : '') +
-      (v('nachricht') ? `\n${v('nachricht')}` : '');
+      `Hey Saleh, mein Name ist ${v('name')}.\n` +
+      `Ich habe ${anliegen}.\n\n` +
+      (v('nachricht') ? `${v('nachricht')}\n\n` : '') +
+      (v('fahrzeug') ? `Fahrzeug: ${v('fahrzeug')}\n` : '') +
+      `Telefon: ${v('telefon')}` +
+      (v('email') ? `\nE-Mail: ${v('email')}` : '');
     const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
     const win = window.open(url, '_blank', 'noopener');
     if (!win) location.href = url;
